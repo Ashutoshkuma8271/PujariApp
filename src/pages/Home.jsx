@@ -1,193 +1,616 @@
-import React from 'react';
-import { useNavigate } from 'react-router-dom';
-import { pujaTypes, galleryImages, ritualImages } from '../data/mockData';
+import React, { useState } from 'react';
+import { useNavigate, Link } from 'react-router-dom';
+import { 
+  Search, 
+  MapPin, 
+  Calendar, 
+  Sparkles, 
+  ShieldCheck, 
+  Video, 
+  CheckCircle2, 
+  ArrowRight, 
+  Clock, 
+  Flame, 
+  Star, 
+  Award, 
+  BookOpen, 
+  Users, 
+  PhoneCall,
+  HeartHandshake,
+  Check,
+  Play,
+  Compass
+} from 'lucide-react';
+import { pujaTypes, hinduFestivals, ritualImages, pandits } from '../data/mockData';
 import PujaCard from '../components/puja/PujaCard';
+import HeroSlider from '../components/home/HeroSlider';
+
+const CITIES = [
+  'All Sacred Cities',
+  'Varanasi',
+  'Ayodhya',
+  'Haridwar',
+  'Mathura',
+  'Ujjain',
+  'Bhopal',
+  'Delhi NCR',
+  'Mumbai',
+  'Bengaluru',
+  'Prayagraj'
+];
 
 const Home = () => {
   const navigate = useNavigate();
 
+  const [selectedCity, setSelectedCity] = useState('');
+  const [selectedPuja, setSelectedPuja] = useState('');
+  const [selectedDate, setSelectedDate] = useState('');
+  const [isOnlineMode, setIsOnlineMode] = useState(false);
+  const [activeCategory, setActiveCategory] = useState('All');
+
+  const handleHeroSearch = (e) => {
+    e?.preventDefault?.();
+    navigate('/search', {
+      state: {
+        location: selectedCity === 'All Sacred Cities' ? '' : selectedCity,
+        pujaType: selectedPuja ? parseInt(selectedPuja, 10) : undefined,
+        isOnline: isOnlineMode || undefined,
+        date: selectedDate || undefined
+      }
+    });
+  };
+
+  const quickPujas = [
+    { id: 1, label: '🏠 Grih Pravesh' },
+    { id: 7, label: '🔱 Rudrabhishek' },
+    { id: 3, label: '🙏 Satyanarayan' },
+    { id: 2, label: '💑 Vivah Sanskar' },
+    { id: 5, label: '🪔 Diwali Lakshmi' },
+    { id: 8, label: '🐘 Ganesh Puja' },
+  ];
+
+  const filteredPujas = activeCategory === 'All'
+    ? pujaTypes
+    : pujaTypes.filter(p => p.category.toLowerCase().includes(activeCategory.toLowerCase()));
+
   const features = [
-    { icon: '🔍', title: 'Find Qualified Pandits', description: 'Search verified pandits by location, specialty, rating, and availability' },
-    { icon: '📅', title: 'Book Without Account', description: 'Guest booking — no sign-up required. Book and pay directly as a devotee' },
-    { icon: '💰', title: 'Transparent Pricing', description: 'See clear pricing upfront with no hidden charges' },
-    { icon: '📹', title: 'Online Pujas', description: 'Attend pujas remotely via video call from anywhere in the world' },
-    { icon: '⭐', title: 'Verified Reviews', description: 'Read authentic reviews from real devotees who booked through us' },
-    { icon: '🛡️', title: 'Authorized Pandits', description: 'Every pandit is authenticated and authorized before listing on our platform' },
+    { 
+      icon: <ShieldCheck className="w-8 h-8 text-devotional-saffron" />, 
+      title: 'Verified & Certified Purohits', 
+      description: 'Every Acharya undergoes strict background verification, Gurukul credentials review, and traditional Vedic lineage validation.' 
+    },
+    { 
+      icon: <Users className="w-8 h-8 text-amber-500" />, 
+      title: 'Guest Devotee Booking', 
+      description: 'No tedious signups required. Book your auspicious ritual immediately as a guest and receive instant confirmation.' 
+    },
+    { 
+      icon: <Sparkles className="w-8 h-8 text-devotional-gold" />, 
+      title: 'Transparent Dakshina Escrow', 
+      description: 'Clear upfront ritual pricing with zero hidden charges. Dakshina held safely in trust until ceremony completion.' 
+    },
+    { 
+      icon: <Video className="w-8 h-8 text-blue-500" />, 
+      title: 'Live HD E-Puja Streaming', 
+      description: 'Attend sacred mantras and homas remotely from anywhere globally with high-definition two-way audio/video streams.' 
+    },
+    { 
+      icon: <BookOpen className="w-8 h-8 text-emerald-600" />, 
+      title: 'Curated Samagri Lists', 
+      description: 'Get comprehensive authentic Vedic samagri checklists for every puja or opt for Acharya-provided items.' 
+    },
+    { 
+      icon: <Star className="w-8 h-8 text-orange-500" />, 
+      title: 'Authentic Devotee Reviews', 
+      description: 'Read real verified ratings, audio chants feedback, and experiences from thousands of devotees across India.' 
+    },
   ];
 
   const testimonials = [
-    { name: 'Vikram Singh', location: 'Varanasi', rating: 5, comment: 'Booked Pt. Ganesh for Rudrabhishek at Kashi Vishwanath. The Ganga Aarti experience was unforgettable!', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Vikram' },
-    { name: 'Priya Sharma', location: 'Bhopal', rating: 5, comment: 'Amazing platform! Found the perfect pandit for our Grih Pravesh. Very professional and knowledgeable.', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Priya' },
-    { name: 'Deepak Yadav', location: 'Varanasi', rating: 5, comment: 'Our Varanasi wedding was magical. Every ritual was authentic and beautifully explained.', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Deepak' },
+    { 
+      name: 'Vikram Singh', 
+      location: 'Varanasi, UP', 
+      rating: 5, 
+      puja: 'Rudrabhishek at Kashi', 
+      comment: 'Booked Pt. Aditya for Rudrabhishek at Kashi Vishwanath ghats. The chanting of Vedic mantras was transcendent and pure!', 
+      avatar: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=120&q=80' 
+    },
+    { 
+      name: 'Priya Sharma', 
+      location: 'Bhopal, MP', 
+      rating: 5, 
+      puja: 'Grih Pravesh Vastu Puja', 
+      comment: 'Found the perfect Shastriji for our new home ceremony. Arrived on time with complete pure samagri and explained every vidhi.', 
+      avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=120&q=80' 
+    },
+    { 
+      name: 'Deepak Yadav', 
+      location: 'Delhi NCR', 
+      rating: 5, 
+      puja: 'Satyanarayan Katha', 
+      comment: 'Our extended family joined through the live E-Puja video room while we were abroad. Crisp audio and deeply peaceful experience.', 
+      avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&q=80' 
+    },
   ];
 
   return (
-    <div className="min-h-screen">
-      {/* Hero Section */}
-      <section className="relative overflow-hidden py-20 md:py-32">
-        <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url(${ritualImages.varanasiGangaAarti})` }} />
-        <div className="absolute inset-0 bg-black/60 pointer-events-none" />
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="text-center space-y-8 animate-fade-in">
-            <div className="text-8xl animate-float opacity-30">🕉️</div>
-            <h1 className="font-display text-5xl md:text-7xl font-bold text-white">
-              Find Your Perfect
-              <span className="block text-gradient mt-2">Pandit Ji</span>
-            </h1>
-            <p className="text-xl md:text-2xl text-gray-200 max-w-3xl mx-auto font-body">
-              From Varanasi ghats to mandir festivals — connect with verified, authorized pandits for every sacred ceremony
-            </p>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
-              <button onClick={() => navigate('/search')} className="btn-primary text-lg px-8 py-4">
-                Find Pandits Near You 🔍
-              </button>
-              <button onClick={() => navigate('/signup', { state: { userType: 'pandit' } })} className="btn-secondary text-lg px-8 py-4">
-                Join as Pandit 📿
-              </button>
+    <div className="min-h-screen bg-devotional-cream/40 dark:bg-gray-950 text-gray-900 dark:text-gray-100">
+      
+      {/* ─────────────────────────────────────────────────────────────
+          1. FULL-LENGTH 4-SLIDE CINEMATIC HERO SLIDER
+         ───────────────────────────────────────────────────────────── */}
+      <HeroSlider />
+
+      {/* ─────────────────────────────────────────────────────────────
+          2. FIND PANDIT & SHUBH MUHURAT SEARCH DOCK (DIRECTLY BELOW HERO)
+         ───────────────────────────────────────────────────────────── */}
+      <section className="relative z-30 -mt-10 sm:-mt-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12">
+        <div className="bg-white dark:bg-gray-900 rounded-3xl shadow-2xl border-2 border-orange-200/90 dark:border-gray-800 p-5 sm:p-7 backdrop-blur-xl">
+          
+          {/* Top Panchang / Auspicious Muhurat Strip */}
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 mb-5 border-b border-orange-100 dark:border-gray-800">
+            <div className="flex items-center gap-2 text-xs">
+              <span className="flex h-2.5 w-2.5 relative">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-devotional-saffron opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-devotional-saffron"></span>
+              </span>
+              <span className="font-bold text-gray-900 dark:text-white uppercase tracking-wider">
+                Today's Shubh Choghadiya:
+              </span>
+              <span className="text-devotional-sacred dark:text-amber-300 font-semibold">
+                Amrit & Shubh (10:30 AM – 01:15 PM)
+              </span>
+              <span className="text-gray-400 hidden md:inline">• Abhijit Muhurat: 11:48 AM – 12:38 PM</span>
             </div>
-            <p className="text-sm text-gray-300">✨ No account needed — book as a guest anytime</p>
-            <div className="grid grid-cols-3 gap-8 pt-8 max-w-2xl mx-auto">
-              <div className="text-center">
-                <div className="text-4xl font-bold text-gradient">500+</div>
-                <div className="text-sm text-gray-300 mt-1">Verified Pandits</div>
-              </div>
-              <div className="text-center">
-                <div className="text-4xl font-bold text-gradient">10k+</div>
-                <div className="text-sm text-gray-300 mt-1">Pujas Completed</div>
-              </div>
-              <div className="text-center">
-                <div className="text-4xl font-bold text-gradient">4.8★</div>
-                <div className="text-sm text-gray-300 mt-1">Average Rating</div>
-              </div>
+
+            <div className="flex items-center gap-2 text-xs font-semibold text-gray-600 dark:text-gray-400">
+              <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+              <span>100% Escrow Protected Dakshina</span>
             </div>
           </div>
+
+          {/* Unified Search Form */}
+          <form onSubmit={handleHeroSearch} className="space-y-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-left">
+              
+              {/* Location Select */}
+              <div>
+                <label className="block text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300 mb-1.5 flex items-center gap-1.5">
+                  <MapPin className="w-4 h-4 text-devotional-saffron" /> City / Tirtha
+                </label>
+                <select
+                  value={selectedCity}
+                  onChange={(e) => setSelectedCity(e.target.value)}
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white text-xs font-medium focus:ring-2 focus:ring-devotional-saffron outline-none cursor-pointer"
+                >
+                  {CITIES.map(c => (
+                    <option key={c} value={c === 'All Sacred Cities' ? '' : c}>{c}</option>
+                  ))}
+                </select>
+              </div>
+
+              {/* Puja Type Select */}
+              <div>
+                <label className="block text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300 mb-1.5 flex items-center gap-1.5">
+                  <Sparkles className="w-4 h-4 text-devotional-gold" /> Puja Ceremony
+                </label>
+                <select
+                  value={selectedPuja}
+                  onChange={(e) => setSelectedPuja(e.target.value)}
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white text-xs font-medium focus:ring-2 focus:ring-devotional-saffron outline-none cursor-pointer"
+                >
+                  <option value="">All Sacred Pujas & Havans</option>
+                  {pujaTypes.map(p => (
+                    <option key={p.id} value={p.id}>{p.name}</option>
+                  ))}
+                </select>
+              </div>
+
+              {/* Date Picker */}
+              <div>
+                <label className="block text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300 mb-1.5 flex items-center gap-1.5">
+                  <Calendar className="w-4 h-4 text-devotional-sacred" /> Muhurat Date
+                </label>
+                <input
+                  type="date"
+                  min={new Date().toISOString().split('T')[0]}
+                  value={selectedDate}
+                  onChange={(e) => setSelectedDate(e.target.value)}
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white text-xs font-medium focus:ring-2 focus:ring-devotional-saffron outline-none"
+                />
+              </div>
+
+              {/* Search Button */}
+              <div className="flex flex-col justify-end">
+                <button
+                  type="submit"
+                  className="w-full py-2.5 px-6 rounded-xl bg-gradient-to-r from-devotional-saffron to-devotional-sacred hover:from-devotional-sacred hover:to-amber-600 text-white text-xs font-bold shadow-warm hover:shadow-lg transition-all active:scale-[0.99] flex items-center justify-center gap-2 cursor-pointer h-[42px]"
+                >
+                  <Search className="w-4 h-4" />
+                  <span>Find Verified Pandits</span>
+                </button>
+              </div>
+
+            </div>
+
+            {/* Bottom Controls: E-Puja Toggle & Quick Puja Tags */}
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pt-3 border-t border-orange-100 dark:border-gray-800">
+              
+              <div className="flex items-center gap-2">
+                <label className="flex items-center gap-2 cursor-pointer text-xs text-gray-700 dark:text-gray-300 select-none bg-orange-50/80 dark:bg-gray-800/80 px-3 py-1.5 rounded-lg border border-orange-200/80 dark:border-gray-700">
+                  <input
+                    type="checkbox"
+                    checked={isOnlineMode}
+                    onChange={(e) => setIsOnlineMode(e.target.checked)}
+                    className="w-4 h-4 rounded text-devotional-saffron focus:ring-devotional-saffron border-gray-300 cursor-pointer"
+                  />
+                  <span className="flex items-center gap-1 font-semibold">
+                    <Video className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
+                    Live HD E-Puja Only
+                  </span>
+                </label>
+              </div>
+
+              {/* Quick Puja Chips */}
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span className="text-[11px] font-bold text-gray-500 uppercase mr-1">Trending:</span>
+                {quickPujas.map((qp) => (
+                  <button
+                    key={qp.id}
+                    type="button"
+                    onClick={() => navigate('/search', { state: { pujaType: qp.id } })}
+                    className="text-xs font-medium px-2.5 py-1 rounded-lg bg-gray-50 dark:bg-gray-800 text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-gray-700 hover:border-devotional-saffron hover:bg-orange-50 dark:hover:bg-gray-700 transition-all cursor-pointer"
+                  >
+                    {qp.label}
+                  </button>
+                ))}
+              </div>
+
+            </div>
+
+          </form>
+
         </div>
       </section>
 
-      {/* Sacred Places Gallery */}
-      <section className="py-20 bg-gradient-to-br from-orange-50 to-amber-50 dark:from-gray-900 dark:to-gray-800">
+
+      {/* ─────────────────────────────────────────────────────────────
+          3. SACRED HINDU CEREMONIES & FESTIVALS (AUTHENTIC REAL IMAGERY)
+         ───────────────────────────────────────────────────────────── */}
+      <section className="py-12 md:py-16 bg-white dark:bg-gray-900 border-y border-orange-100 dark:border-gray-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="font-display text-4xl font-bold text-gray-900 dark:text-white mb-4">
-              Sacred Rituals & Places
+          
+          {/* Section Header */}
+          <div className="text-center mb-10">
+            <span className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-devotional-sacred bg-orange-100/90 dark:bg-orange-950/70 px-3.5 py-1.5 rounded-full border border-orange-200 dark:border-orange-800/60 mb-2">
+              <Sparkles className="w-3.5 h-3.5 text-devotional-saffron" /> Sacred Vedic Catalog
+            </span>
+            <h2 className="font-display text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white mb-3">
+              Popular Hindu Ceremonies & Rituals
             </h2>
-            <div className="decorative-line mx-auto" />
-            <p className="text-gray-600 dark:text-gray-300 mt-4">
-              Experience authentic Hindu ceremonies at India's most revered spiritual destinations
+            <div className="decorative-line mx-auto mb-4" />
+            <p className="text-sm sm:text-base text-gray-600 dark:text-gray-300 max-w-2xl mx-auto font-body">
+              Performed strictly according to Shastric vidhis by certified Acharyas with authentic pure samagri.
             </p>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {galleryImages.map((item) => (
-              <div key={item.id} className="card overflow-hidden group cursor-pointer hover:shadow-2xl transition-shadow" onClick={() => navigate('/search', { state: { location: item.location.split(',')[0] } })}>
-                <div className="h-52 bg-cover bg-center group-hover:scale-105 transition-transform duration-500" style={{ backgroundImage: `url(${item.image})` }} />
-                <div className="p-4">
-                  <h3 className="font-display font-bold text-gray-900 dark:text-white">{item.title}</h3>
-                  <p className="text-sm text-gray-500">📍 {item.location}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
-      {/* Popular Pujas Section */}
-      <section className="py-20 bg-white dark:bg-gray-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="font-display text-4xl font-bold text-gray-900 dark:text-white mb-4">Popular Pujas</h2>
-            <div className="decorative-line mx-auto" />
-            <p className="text-gray-600 dark:text-gray-300 mt-4">Choose from a wide range of traditional Hindu ceremonies</p>
+            {/* Category Filter Pills */}
+            <div className="flex flex-wrap items-center justify-center gap-2 mt-6">
+              {['All', 'Life Events', 'Religious', 'Festivals'].map((cat) => (
+                <button
+                  key={cat}
+                  onClick={() => setActiveCategory(cat)}
+                  className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
+                    activeCategory === cat
+                      ? 'bg-devotional-saffron text-white shadow-warm scale-105'
+                      : 'bg-orange-50 dark:bg-gray-800 text-gray-700 dark:text-gray-300 border border-orange-200 dark:border-gray-700 hover:border-devotional-saffron'
+                  }`}
+                >
+                  {cat === 'All' ? 'All Sacred Pujas' : cat}
+                </button>
+              ))}
+            </div>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {pujaTypes.slice(0, 8).map((puja) => (
-              <PujaCard key={puja.id} puja={puja} onClick={() => navigate('/search', { state: { pujaType: puja.id } })} />
+
+          {/* Grid of Pujas with Real Images */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {filteredPujas.map((puja) => (
+              <PujaCard 
+                key={puja.id} 
+                puja={puja} 
+                onClick={() => navigate('/search', { state: { pujaType: puja.id } })} 
+              />
             ))}
           </div>
+
+          {/* Bottom Action */}
           <div className="text-center mt-12">
-            <button onClick={() => navigate('/pujas')} className="btn-secondary">View All Puja Types</button>
+            <button 
+              onClick={() => navigate('/pujas')} 
+              className="btn-secondary text-sm font-semibold px-8 py-3.5 shadow-sm inline-flex items-center gap-2 cursor-pointer"
+            >
+              Explore All 24+ Vedic Ceremonies <ArrowRight className="w-4 h-4" />
+            </button>
           </div>
+
         </div>
       </section>
 
-      {/* Features Section */}
-      <section className="py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="font-display text-4xl font-bold text-gray-900 dark:text-white mb-4">Why Choose PanditJi?</h2>
-            <div className="decorative-line mx-auto" />
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {features.map((feature, idx) => (
-              <div key={idx} className="card text-center p-8 hover:shadow-2xl transition-shadow">
-                <div className="text-5xl mb-4">{feature.icon}</div>
-                <h3 className="font-display text-xl font-bold text-gray-900 dark:text-white mb-3">{feature.title}</h3>
-                <p className="text-gray-600 dark:text-gray-300">{feature.description}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
-      {/* How It Works */}
-      <section className="py-20 bg-gradient-to-br from-orange-50 to-amber-50 dark:from-gray-800 dark:to-gray-900">
+      {/* ─────────────────────────────────────────────────────────────
+          4. UPCOMING HINDU FESTIVALS CALENDAR (REAL FESTIVAL PHOTOGRAPHY)
+         ───────────────────────────────────────────────────────────── */}
+      <section className="py-16 md:py-20 bg-devotional-cream/60 dark:bg-gray-950">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="font-display text-4xl font-bold text-gray-900 dark:text-white mb-4">How It Works</h2>
-            <div className="decorative-line mx-auto" />
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-            {[
-              { step: '1', title: 'Search', desc: 'Find pandits by city, puja type & rating', icon: '🔍' },
-              { step: '2', title: 'Compare', desc: 'View profiles, specialties & reviews', icon: '📊' },
-              { step: '3', title: 'Book', desc: 'Book as guest — no account needed', icon: '📅' },
-              { step: '4', title: 'Connect', desc: 'Meet in-person or join online puja', icon: '🙏' },
-            ].map((item, idx) => (
-              <div key={idx} className="text-center">
-                <div className="w-20 h-20 mx-auto bg-gradient-to-br from-devotional-saffron to-devotional-gold rounded-full flex items-center justify-center text-white text-3xl font-bold mb-4 shadow-lg">{item.step}</div>
-                <div className="text-4xl mb-3">{item.icon}</div>
-                <h3 className="font-display text-xl font-bold text-gray-900 dark:text-white mb-2">{item.title}</h3>
-                <p className="text-gray-600 dark:text-gray-300">{item.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+          
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+            <div>
+              <span className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-devotional-sacred bg-orange-100/90 dark:bg-orange-950/70 px-3.5 py-1.5 rounded-full border border-orange-200 dark:border-orange-800/60 mb-2">
+                <Calendar className="w-3.5 h-3.5 text-devotional-saffron" /> Hindu Panchang 2026
+              </span>
+              <h2 className="font-display text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white">
+                Upcoming Sacred Festivals & Mahotsavs
+              </h2>
+              <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
+                Advance reservation of verified Purohits for auspicious festival celebrations.
+              </p>
+            </div>
 
-      {/* Testimonials */}
-      <section className="py-20 bg-white dark:bg-gray-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="font-display text-4xl font-bold text-gray-900 dark:text-white mb-4">What Our Devotees Say</h2>
-            <div className="decorative-line mx-auto" />
+            <button
+              onClick={() => navigate('/search')}
+              className="btn-outline text-xs font-bold self-start md:self-auto flex items-center gap-1.5 cursor-pointer"
+            >
+              View Full Panchang <ArrowRight className="w-3.5 h-3.5" />
+            </button>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {testimonials.map((t, idx) => (
-              <div key={idx} className="card p-6">
-                <div className="flex items-center mb-4">
-                  <img src={t.avatar} alt={t.name} className="w-12 h-12 rounded-full mr-4" />
-                  <div>
-                    <h4 className="font-semibold text-gray-900 dark:text-white">{t.name}</h4>
-                    <p className="text-sm text-gray-500">{t.location}</p>
+
+          {/* Festival Cards Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {hinduFestivals.map((fest) => (
+              <div 
+                key={fest.id}
+                className="card overflow-hidden group hover:shadow-xl transition-all duration-300 border border-orange-200/80 dark:border-gray-800 flex flex-col justify-between"
+              >
+                <div>
+                  {/* Real Festival Photo */}
+                  <div className="relative h-44 w-full overflow-hidden">
+                    <img 
+                      src={fest.image} 
+                      alt={fest.name} 
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+                    
+                    <span className="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-bold bg-devotional-saffron text-white shadow-md">
+                      {fest.date}
+                    </span>
+
+                    <div className="absolute bottom-3 left-3 right-3 text-white">
+                      <h3 className="font-display text-lg font-bold drop-shadow-md">
+                        {fest.name}
+                      </h3>
+                      <p className="text-xs text-amber-200 font-medium truncate">
+                        {fest.tithi}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="p-4 space-y-2">
+                    <p className="text-xs text-gray-600 dark:text-gray-300 line-clamp-2">
+                      {fest.significance}
+                    </p>
+                    <div className="text-xs font-semibold text-devotional-sacred dark:text-devotional-gold">
+                      Recommended: {fest.recommendedPuja}
+                    </div>
                   </div>
                 </div>
-                <div className="flex mb-3">{[...Array(t.rating)].map((_, i) => <span key={i} className="text-yellow-400">⭐</span>)}</div>
-                <p className="text-gray-600 dark:text-gray-300 italic">"{t.comment}"</p>
+
+                <div className="p-4 pt-0">
+                  <button
+                    onClick={() => navigate('/search', { state: { query: fest.recommendedPuja } })}
+                    className="w-full py-2 rounded-xl text-xs font-bold bg-orange-100/80 dark:bg-gray-800 text-devotional-saffron hover:bg-devotional-saffron hover:text-white transition-all text-center flex items-center justify-center gap-1 shadow-xs cursor-pointer"
+                  >
+                    <span>Reserve Festival Pandit</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
+                </div>
               </div>
             ))}
           </div>
+
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="py-20 bg-gradient-to-r from-devotional-saffron to-devotional-sacred text-white">
-        <div className="max-w-4xl mx-auto px-4 text-center">
-          <h2 className="font-display text-4xl md:text-5xl font-bold mb-6">Ready to Book Your Puja?</h2>
-          <p className="text-xl mb-4 opacity-90">No sign-up required — book as a guest and pay securely</p>
-          <button onClick={() => navigate('/search')} className="bg-white text-devotional-saffron px-10 py-4 rounded-lg font-bold text-lg hover:bg-gray-100 transition-colors shadow-xl">
-            Get Started Now →
-          </button>
+
+      {/* ─────────────────────────────────────────────────────────────
+          5. FEATURED GURUKUL-CERTIFIED ACHARYAS
+         ───────────────────────────────────────────────────────────── */}
+      <section className="py-16 md:py-20 bg-white dark:bg-gray-900 border-t border-orange-100 dark:border-gray-800">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+            <div>
+              <span className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-devotional-sacred bg-orange-100/90 dark:bg-orange-950/70 px-3.5 py-1.5 rounded-full border border-orange-200 dark:border-orange-800/60 mb-2">
+                <Award className="w-3.5 h-3.5 text-devotional-gold" /> Verified Purohits
+              </span>
+              <h2 className="font-display text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white">
+                Featured Vedic Acharyas & Shastrijis
+              </h2>
+              <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
+                Gurukul-trained, lineage-verified priests with transparent devotee ratings.
+              </p>
+            </div>
+
+            <button
+              onClick={() => navigate('/search')}
+              className="btn-primary text-xs font-bold self-start md:self-auto flex items-center gap-1.5 cursor-pointer"
+            >
+              Browse All 500+ Pandits <ArrowRight className="w-3.5 h-3.5" />
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {pandits.slice(0, 3).map((pandit) => (
+              <div 
+                key={pandit.id}
+                className="card p-5 border border-orange-200/80 dark:border-gray-800 hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
+              >
+                <div className="space-y-4">
+                  <div className="flex items-start gap-4">
+                    <img 
+                      src={pandit.photo} 
+                      alt={pandit.name} 
+                      className="w-16 h-16 rounded-2xl object-cover border-2 border-devotional-saffron shadow-sm"
+                    />
+                    <div>
+                      <div className="flex items-center gap-1.5">
+                        <h3 className="font-display text-base font-bold text-gray-900 dark:text-white">
+                          {pandit.name}
+                        </h3>
+                        <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" title="Gurukul Verified" />
+                      </div>
+                      <p className="text-xs text-devotional-sacred dark:text-amber-400 font-semibold">{pandit.title}</p>
+                      <div className="flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400 mt-1">
+                        <span className="flex items-center gap-0.5 text-amber-500 font-bold">
+                          <Star className="w-3.5 h-3.5 fill-amber-500" /> {pandit.rating}
+                        </span>
+                        <span>({pandit.reviewsCount} reviews)</span>
+                        <span>• {pandit.experience} yrs exp</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <p className="text-xs text-gray-600 dark:text-gray-300 line-clamp-2">
+                    {pandit.bio}
+                  </p>
+
+                  <div className="space-y-1.5 text-xs">
+                    <div className="flex items-center gap-1.5 text-gray-700 dark:text-gray-300">
+                      <MapPin className="w-3.5 h-3.5 text-devotional-saffron" />
+                      <span>{pandit.city}, {pandit.state}</span>
+                    </div>
+                    <div className="flex flex-wrap gap-1 mt-2">
+                      {pandit.languages.map((l) => (
+                        <span key={l} className="text-[10px] px-2 py-0.5 rounded-full bg-orange-50 dark:bg-gray-800 text-gray-700 dark:text-gray-300 border border-orange-200/60 dark:border-gray-700">
+                          {l}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="pt-4 mt-4 border-t border-orange-100 dark:border-gray-800 flex items-center justify-between">
+                  <div>
+                    <span className="text-[10px] uppercase text-gray-500 block">Dakshina from</span>
+                    <span className="text-sm font-bold text-devotional-saffron">₹{pandit.startingPrice}</span>
+                  </div>
+                  <button
+                    onClick={() => navigate(`/pandits/${pandit.id}`)}
+                    className="btn-primary text-xs py-2 px-4 shadow-warm cursor-pointer"
+                  >
+                    View Profile & Book
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+
         </div>
       </section>
+
+
+      {/* ─────────────────────────────────────────────────────────────
+          6. PLATFORM PILLARS & VEDIC GUARANTEES
+         ───────────────────────────────────────────────────────────── */}
+      <section className="py-16 md:py-20 bg-devotional-cream/50 dark:bg-gray-950 border-t border-orange-100 dark:border-gray-800">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          
+          <div className="text-center mb-12">
+            <span className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-devotional-sacred bg-orange-100/90 dark:bg-orange-950/70 px-3.5 py-1.5 rounded-full border border-orange-200 dark:border-orange-800/60 mb-2">
+              <ShieldCheck className="w-3.5 h-3.5 text-devotional-saffron" /> The PanditJi Promise
+            </span>
+            <h2 className="font-display text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white mb-3">
+              Why Devotees Trust PanditJi
+            </h2>
+            <div className="decorative-line mx-auto mb-4" />
+            <p className="text-sm sm:text-base text-gray-600 dark:text-gray-300 max-w-2xl mx-auto font-body">
+              Transforming sacred ritual bookings with modern transparency, strict verification, and ancient Shastric integrity.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {features.map((feature, idx) => (
+              <div 
+                key={idx}
+                className="card p-6 border border-orange-200/80 dark:border-gray-800 hover:border-devotional-saffron/80 transition-all space-y-3"
+              >
+                <div className="p-3 w-fit rounded-2xl bg-orange-50 dark:bg-gray-800 border border-orange-200/60 dark:border-gray-700">
+                  {feature.icon}
+                </div>
+                <h3 className="font-display text-lg font-bold text-gray-900 dark:text-white">
+                  {feature.title}
+                </h3>
+                <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 leading-relaxed font-body">
+                  {feature.description}
+                </p>
+              </div>
+            ))}
+          </div>
+
+        </div>
+      </section>
+
+
+      {/* ─────────────────────────────────────────────────────────────
+          7. DEVOTEE TESTIMONIALS
+         ───────────────────────────────────────────────────────────── */}
+      <section className="py-16 md:py-20 bg-white dark:bg-gray-900 border-t border-orange-100 dark:border-gray-800">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          
+          <div className="text-center mb-12">
+            <span className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-devotional-sacred bg-orange-100/90 dark:bg-orange-950/70 px-3.5 py-1.5 rounded-full border border-orange-200 dark:border-orange-800/60 mb-2">
+              <Star className="w-3.5 h-3.5 text-amber-500 fill-amber-500" /> Devotee Blessings
+            </span>
+            <h2 className="font-display text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white mb-3">
+              Stories of Peace & Prosperity
+            </h2>
+            <div className="decorative-line mx-auto mb-4" />
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {testimonials.map((test, idx) => (
+              <div 
+                key={idx}
+                className="card p-6 border border-orange-200/80 dark:border-gray-800 flex flex-col justify-between"
+              >
+                <div className="space-y-4">
+                  <div className="flex items-center gap-1 text-amber-500">
+                    {[...Array(test.rating)].map((_, i) => (
+                      <Star key={i} className="w-4 h-4 fill-amber-500" />
+                    ))}
+                  </div>
+                  <p className="text-xs sm:text-sm text-gray-700 dark:text-gray-300 italic font-body leading-relaxed">
+                    "{test.comment}"
+                  </p>
+                </div>
+
+                <div className="flex items-center gap-3 pt-4 mt-4 border-t border-orange-100 dark:border-gray-800">
+                  <img 
+                    src={test.avatar} 
+                    alt={test.name} 
+                    className="w-10 h-10 rounded-full object-cover border border-orange-300"
+                  />
+                  <div>
+                    <h4 className="font-bold text-xs text-gray-900 dark:text-white">{test.name}</h4>
+                    <p className="text-[11px] text-gray-500 dark:text-gray-400">{test.location} • {test.puja}</p>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+        </div>
+      </section>
+
     </div>
   );
 };

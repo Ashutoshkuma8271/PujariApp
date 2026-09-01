@@ -1,0 +1,6 @@
+{
+  "name": "PanditJi - Online Pandit Booking Platform",
+  "description": "Connect with verified pandits for all your spiritual ceremonies and pujas",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

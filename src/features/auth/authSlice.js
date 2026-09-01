@@ -52,6 +52,14 @@ const authSlice = createSlice({
       }
       localStorage.setItem('user', JSON.stringify(state.user));
     },
+    setAuthorizationStatus: (state, action) => {
+      state.authorizationStatus = action.payload;
+      if (state.user) {
+        state.user.authorizationStatus = action.payload;
+        localStorage.setItem('user', JSON.stringify(state.user));
+      }
+      localStorage.setItem('authorizationStatus', action.payload);
+    },
   },
 });
 
@@ -61,6 +69,7 @@ export const {
   loginFailure,
   logout,
   updateProfile,
+  setAuthorizationStatus,
 } = authSlice.actions;
 
 export default authSlice.reducer;

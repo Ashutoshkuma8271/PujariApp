@@ -69,6 +69,36 @@ export async function signInWithGoogle(userType = 'bhakt') {
   }
 }
 
+export async function resetPassword(email) {
+  const { data, error } = await supabase.auth.resetPasswordForEmail(email, {
+    redirectTo: getRedirectUrl('/reset-password'),
+  });
+  if (error) throw error;
+  return data;
+}
+
+export async function updatePassword(newPassword) {
+  const { data, error } = await supabase.auth.updateUser({
+    password: newPassword,
+  });
+  if (error) throw error;
+  return data;
+}
+
+export async function updatePanditAuthorizationStatus(userId, status) {
+  const { data, error } = await supabase
+    .from('profiles')
+    .update({
+      authorization_status: status,
+      updated_at: new Date().toISOString(),
+    })
+    .eq('id', userId)
+    .select()
+    .single();
+  if (error) throw error;
+  return data;
+}
+
 export function getAuthErrorMessage(error) {
   const message = error?.message || 'Authentication failed. Please try again.';
   if (error?.code === 'over_email_send_rate_limit' || /rate limit|email rate/i.test(message)) {

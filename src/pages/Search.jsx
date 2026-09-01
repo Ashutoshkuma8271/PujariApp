@@ -5,6 +5,7 @@ import { setFilters, clearFilters } from '../features/pandits/panditSlice';
 import { pujaTypes } from '../data/mockData';
 import PanditCard from '../components/pandits/PanditCard';
 import LoadingSkeleton from '../components/common/LoadingSkeleton';
+import BackButton from '../components/common/BackButton';
 
 const Search = () => {
   const location = useLocation();
@@ -34,6 +35,9 @@ const Search = () => {
   return (
     <div className="min-h-screen py-8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Real-World Back Navigation */}
+        <BackButton label="Back to Home" to="/" />
+
         {/* Header */}
         <div className="mb-8">
           <h1 className="font-display text-4xl font-bold text-gray-900 dark:text-white mb-2">

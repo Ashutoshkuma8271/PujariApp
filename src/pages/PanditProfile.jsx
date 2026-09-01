@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { pujaTypes, samagriLists, reviews } from '../data/mockData';
+import BackButton from '../components/common/BackButton';
 
 const PanditProfile = () => {
   const { id } = useParams();
@@ -12,8 +13,10 @@ const PanditProfile = () => {
   const [activeTab, setActiveTab] = useState('services');
 
   useEffect(() => {
-    const foundPandit = allPandits.find(p => p.id === parseInt(id));
-    setPandit(foundPandit);
+    const foundPandit = allPandits.find(
+      p => p.id?.toString() === id?.toString() || p.id === parseInt(id, 10)
+    );
+    setPandit(foundPandit || allPandits[0]);
   }, [id, allPandits]);
 
   if (!pandit) {
@@ -39,9 +42,7 @@ const PanditProfile = () => {
   return (
     <div className="min-h-screen py-8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <button onClick={() => navigate(-1)} className="flex items-center text-devotional-saffron hover:text-devotional-sacred mb-6">
-          ← Back to Search
-        </button>
+        <BackButton label="Back to Pandits" fallbackTo="/search" />
 
         {/* Profile Header */}
         <div className="card-devotional mb-6 overflow-hidden">

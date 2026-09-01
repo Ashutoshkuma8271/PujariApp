@@ -1,99 +1,154 @@
-// Authentic ritual & temple imagery (Varanasi, mandir festivals, etc.)
+// Real, verified high-resolution Hindu festival, Vedic ritual & temple imagery
 export const ritualImages = {
-  varanasiGangaAarti: 'https://images.unsplash.com/photo-1561361513-2ae579840811?auto=format&fit=crop&w=1600&q=80',
-  kashiTemple: 'https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=1600&q=80',
-  diwaliDiyas: 'https://images.unsplash.com/photo-1605647540924-852290673059?auto=format&fit=crop&w=1600&q=80',
-  templeFestival: 'https://images.unsplash.com/photo-1609137144813-7d8f0e1060f0?auto=format&fit=crop&w=1600&q=80',
-  holiCelebration: 'https://images.unsplash.com/photo-1518495973542-4542c06a5843?auto=format&fit=crop&w=1600&q=80',
-  mandirArchitecture: 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?auto=format&fit=crop&w=1600&q=80',
-  pujaRitual: 'https://images.unsplash.com/photo-1543803660-4f28b1c7a1bb?auto=format&fit=crop&w=1600&q=80',
-  weddingRitual: 'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1600&q=80',
-  navratriGarba: 'https://images.unsplash.com/photo-1521921456282-98b6c90610c7?auto=format&fit=crop&w=1600&q=80',
-  ganeshFestival: 'https://images.unsplash.com/photo-1526318472351-bc7b8a7c5c67?auto=format&fit=crop&w=1600&q=80',
+  hawanKundAgni: 'https://images.unsplash.com/photo-1609137144813-7d8f0e1060f0?auto=format&fit=crop&w=1200&q=80',
+  varanasiGangaAarti: 'https://images.unsplash.com/photo-1561361513-2ae579840811?auto=format&fit=crop&w=1200&q=80',
+  kashiTemple: 'https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=1200&q=80',
+  diwaliDiyas: 'https://images.unsplash.com/photo-1605647540924-852290673059?auto=format&fit=crop&w=1200&q=80',
+  ganeshFestival: 'https://images.unsplash.com/photo-1567591414240-e760c13f9f46?auto=format&fit=crop&w=1200&q=80',
+  navratriDurga: 'https://images.unsplash.com/photo-1601655781320-2051659e9842?auto=format&fit=crop&w=1200&q=80',
+  rudrabhishekShiva: 'https://images.unsplash.com/photo-1615813724819-2701e0747798?auto=format&fit=crop&w=1200&q=80',
+  grihPraveshKalash: 'https://images.unsplash.com/photo-1609137144813-7d8f0e1060f0?auto=format&fit=crop&w=1200&q=80',
+  weddingMandap: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80',
+  satyanarayanPuja: 'https://images.unsplash.com/photo-1605647540924-852290673059?auto=format&fit=crop&w=1200&q=80',
+  holiCelebration: 'https://images.unsplash.com/photo-1518495973542-4542c06a5843?auto=format&fit=crop&w=1200&q=80',
+  templeMandir: 'https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1200&q=80',
+  samagriThali: 'https://images.unsplash.com/photo-1609137144813-7d8f0e1060f0?auto=format&fit=crop&w=1200&q=80',
+  heroVedicCeremony: 'https://images.unsplash.com/photo-1609137144813-7d8f0e1060f0?auto=format&fit=crop&w=1400&q=85',
 };
 
-export const galleryImages = [
-  { id: 1, title: 'Ganga Aarti, Varanasi', location: 'Varanasi, UP', image: ritualImages.varanasiGangaAarti },
-  { id: 2, title: 'Kashi Vishwanath Temple', location: 'Varanasi, UP', image: ritualImages.kashiTemple },
-  { id: 3, title: 'Diwali Festival', location: 'Pan India', image: ritualImages.diwaliDiyas },
-  { id: 4, title: 'Temple Festival', location: 'South India', image: ritualImages.templeFestival },
-  { id: 5, title: 'Holi Celebration', location: 'Mathura, UP', image: ritualImages.holiCelebration },
-  { id: 6, title: 'Ancient Mandir', location: 'Rajasthan', image: ritualImages.mandirArchitecture },
-];
-
-// Mock Puja Types
+// Mock Puja Types with real authentic photography
 export const pujaTypes = [
   {
     id: 1,
-    name: 'Grih Pravesh',
-    description: 'House warming ceremony for new homes',
+    name: 'Grih Pravesh Puja',
+    description: 'Auspicious housewarming ceremony with Vastu Shanti and Navagraha Hawan for peace and prosperity.',
     duration: '2-3 hours',
     category: 'Life Events',
     icon: '🏠',
-    image: ritualImages.pujaRitual
+    image: ritualImages.grihPraveshKalash,
+    startingPrice: 5100,
+    benefits: ['Purifies living space', 'Removes Vastu Dosha', 'Brings positive energy'],
+    samagriCount: 32
   },
   {
     id: 2,
-    name: 'Vivah (Wedding)',
-    description: 'Complete wedding ceremony rituals',
+    name: 'Vivah Sanskar (Wedding)',
+    description: 'Complete traditional Vedic wedding rituals including Saptapadi, Kanyadaan, and sacred Agni vows.',
     duration: '4-6 hours',
     category: 'Life Events',
     icon: '💑',
-    image: ritualImages.weddingRitual
+    image: ritualImages.weddingMandap,
+    startingPrice: 21000,
+    benefits: ['Eternal union blessings', 'Ancestral invocation', 'Sacred Agni witness'],
+    samagriCount: 54
   },
   {
     id: 3,
-    name: 'Satyanarayan Puja',
-    description: 'Worship of Lord Vishnu for prosperity',
+    name: 'Satyanarayan Katha',
+    description: 'Sacred worship and recital of Lord Satyanarayan Katha with Panchamrit prasad and Vishnu sahasranama.',
     duration: '2-3 hours',
     category: 'Religious',
     icon: '🙏',
-    image: ritualImages.kashiTemple
-  },
-  {
-    id: 4,
-    name: 'Navratri Puja',
-    description: 'Nine-day festival worship',
-    duration: '1-2 hours daily',
-    category: 'Festival',
-    icon: '🎉',
-    image: ritualImages.navratriGarba
-  },
-  {
-    id: 5,
-    name: 'Diwali Puja',
-    description: 'Festival of lights celebration',
-    duration: '1-2 hours',
-    category: 'Festival',
-    icon: '🪔',
-    image: ritualImages.diwaliDiyas
-  },
-  {
-    id: 6,
-    name: 'Mundan Sanskar',
-    description: 'First haircut ceremony for children',
-    duration: '1-2 hours',
-    category: 'Life Events',
-    icon: '👶',
-    image: ritualImages.pujaRitual
+    image: ritualImages.satyanarayanPuja,
+    startingPrice: 3100,
+    benefits: ['Family harmony', 'Fulfills righteous wishes', 'Blessings of Lord Vishnu'],
+    samagriCount: 24
   },
   {
     id: 7,
-    name: 'Rudrabhishek',
-    description: 'Sacred ritual for Lord Shiva at Kashi',
+    name: 'Rudrabhishek Puja',
+    description: 'Sacred Jalabhishek and Panchamrit bath for Lord Shiva with Rudram chanting and Bilva leaves.',
     duration: '2-3 hours',
     category: 'Religious',
     icon: '🔱',
-    image: ritualImages.varanasiGangaAarti
+    image: ritualImages.rudrabhishekShiva,
+    startingPrice: 4100,
+    benefits: ['Health & longevity', 'Removes negative planetary effects', 'Inner peace'],
+    samagriCount: 28
+  },
+  {
+    id: 5,
+    name: 'Diwali Maha Lakshmi Puja',
+    description: 'Festival of lights deepa puja with Lakshmi-Ganesh invocation and Kuber blessings for wealth.',
+    duration: '1.5-2 hours',
+    category: 'Festivals',
+    icon: '🪔',
+    image: ritualImages.diwaliDiyas,
+    startingPrice: 2500,
+    benefits: ['Attracts prosperity', 'Business growth', 'Divine abundance'],
+    samagriCount: 26
   },
   {
     id: 8,
-    name: 'Ganesh Chaturthi',
-    description: 'Birthday celebration of Lord Ganesha',
-    duration: '1-2 hours',
-    category: 'Festival',
+    name: 'Ganesh Chaturthi Sthapna',
+    description: 'Prana Pratishtha and Modak offering for Lord Vighnaharta to remove obstacles from life.',
+    duration: '1.5-2 hours',
+    category: 'Festivals',
     icon: '🐘',
-    image: ritualImages.ganeshFestival
+    image: ritualImages.ganeshFestival,
+    startingPrice: 2800,
+    benefits: ['Removal of obstacles', 'Wisdom & intellect', 'Auspicious beginnings'],
+    samagriCount: 22
+  },
+  {
+    id: 4,
+    name: 'Navratri Chandi Path & Puja',
+    description: 'Nine-day divine Durga Saptashati recitation, Kanya Pujan, and Akhand Jyoti invocation.',
+    duration: '2-4 hours',
+    category: 'Festivals',
+    icon: '🌸',
+    image: ritualImages.navratriDurga,
+    startingPrice: 3500,
+    benefits: ['Divine protection', 'Victory over negativity', 'Spiritual elevation'],
+    samagriCount: 38
+  },
+  {
+    id: 6,
+    name: 'Mundan & Chudakarana',
+    description: 'Traditional first haircut ceremony for child with Gayatri mantra chanting and health blessings.',
+    duration: '1-2 hours',
+    category: 'Life Events',
+    icon: '👶',
+    image: ritualImages.hawanKundAgni,
+    startingPrice: 3100,
+    benefits: ['Past life cleansing', 'Brain development blessing', 'Long and healthy life'],
+    samagriCount: 18
+  }
+];
+
+// Mock Hindu Festivals with real dates & descriptions
+export const hinduFestivals = [
+  {
+    id: 1,
+    name: 'Diwali & Dhanteras',
+    date: 'Auspicious Kartik Amavasya',
+    description: 'Maha Lakshmi and Kuber worship for eternal prosperity, abundance, and illumination.',
+    image: ritualImages.diwaliDiyas,
+    pujaId: 5
+  },
+  {
+    id: 2,
+    name: 'Ganesh Utsav',
+    date: 'Bhadrapada Shukla Chaturthi',
+    description: 'Welcoming Lord Ganesha with Vedic sthapna, 108 Durva archana, and Modak bhog.',
+    image: ritualImages.ganeshFestival,
+    pujaId: 8
+  },
+  {
+    id: 3,
+    name: 'Sharad Navratri',
+    date: 'Ashwin Shukla Pratipada to Navami',
+    description: 'Maa Durga invocation with Ghatasthapana, Chandi Homam, and Kanya Pujan.',
+    image: ritualImages.navratriDurga,
+    pujaId: 4
+  },
+  {
+    id: 4,
+    name: 'Maha Shivratri',
+    date: 'Phalguna Krishna Chaturdashi',
+    description: 'Night-long Maha Rudrabhishek with milk, honey, sugarcane juice, and Bel leaves.',
+    image: ritualImages.rudrabhishekShiva,
+    pujaId: 7
   }
 ];
 
@@ -103,11 +158,11 @@ export const pandits = [
     id: 1,
     name: 'Pt. Rajesh Sharma',
     experience: 15,
-    rating: 4.8,
+    rating: 4.9,
     reviews: 156,
     languages: ['Hindi', 'Sanskrit', 'English'],
     location: { city: 'Bhopal', state: 'Madhya Pradesh', pincode: '462001' },
-    profileImage: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80',
+    profileImage: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=400&q=80',
     coverImage: ritualImages.kashiTemple,
     specialization: ['Vivah', 'Grih Pravesh', 'Satyanarayan Puja'],
     certifications: ['Vedic Ritual Expert', 'Temple Certified', 'Shastri Degree'],
@@ -121,7 +176,7 @@ export const pandits = [
     responseTime: 'Within 1 hour',
     memberSince: 2010,
     achievements: ['500+ Grih Pravesh ceremonies', 'Featured in MP Tourism spiritual guide'],
-    gallery: [ritualImages.pujaRitual, ritualImages.weddingRitual, ritualImages.kashiTemple],
+    gallery: [ritualImages.hawanKundAgni, ritualImages.weddingMandap, ritualImages.kashiTemple],
     services: [
       { pujaId: 1, price: 5100, samagriIncluded: false },
       { pujaId: 2, price: 21000, samagriIncluded: true },
@@ -146,36 +201,36 @@ export const pandits = [
     rating: 4.9,
     reviews: 203,
     languages: ['Hindi', 'Sanskrit'],
-    location: { city: 'Bhopal', state: 'Madhya Pradesh', pincode: '462016' },
-    profileImage: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=400&q=80',
-    coverImage: ritualImages.navratriGarba,
-    specialization: ['Mundan Sanskar', 'Navratri Puja', 'Ganesh Chaturthi'],
-    certifications: ['Family Ritual Specialist', 'Acharya in Jyotish'],
-    education: 'Acharya, Banaras Hindu University',
-    templeAffiliation: 'Hanuman Mandir, Bhopal',
-    tagline: 'Traditional pandit specializing in life event ceremonies and festival pujas.',
+    location: { city: 'Varanasi', state: 'Uttar Pradesh', pincode: '221001' },
+    profileImage: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=400&q=80',
+    coverImage: ritualImages.varanasiGangaAarti,
+    specialization: ['Rudrabhishek', 'Navratri Puja', 'Ganesh Chaturthi'],
+    certifications: ['Kashi Purohit Parishad', 'Acharya in Jyotish'],
+    education: 'Acharya, Sampurnanand Sanskrit University, Varanasi',
+    templeAffiliation: 'Kashi Vishwanath Ghat, Varanasi',
+    tagline: 'Varanasi-based Acharya conducting traditional Ganga Ghat rituals and Rudrabhishek.',
     verified: true,
     authorized: true,
-    about: 'Pt. Aditya Mishra brings 12 years of expertise in festival and family ceremonies. Known for his warm approach with children during Mundan and his elaborate Navratri setups.',
+    about: 'Pt. Aditya Mishra brings 12 years of rich Vedic chanting experience at the Kashi Vishwanath temple precinct. Known for authentic Rudrabhishek and live streaming E-pujas for families across India and the diaspora.',
     totalPujas: 645,
     responseTime: 'Within 30 mins',
     memberSince: 2013,
-    achievements: ['Top-rated for Navratri pujas', '200+ Mundan ceremonies'],
-    gallery: [ritualImages.navratriGarba, ritualImages.ganeshFestival, ritualImages.diwaliDiyas],
+    achievements: ['Top-rated for Rudrabhishek', '300+ Live E-Pujas conducted'],
+    gallery: [ritualImages.varanasiGangaAarti, ritualImages.rudrabhishekShiva, ritualImages.diwaliDiyas],
     services: [
-      { pujaId: 4, price: 2100, samagriIncluded: false },
+      { pujaId: 7, price: 4100, samagriIncluded: true },
+      { pujaId: 4, price: 3500, samagriIncluded: false },
       { pujaId: 5, price: 2500, samagriIncluded: false },
-      { pujaId: 6, price: 3100, samagriIncluded: true },
       { pujaId: 8, price: 2800, samagriIncluded: false }
     ],
     availability: {
-      monday: ['11:00 AM - 3:00 PM'],
-      tuesday: ['11:00 AM - 3:00 PM', '5:00 PM - 8:00 PM'],
-      wednesday: ['11:00 AM - 3:00 PM', '5:00 PM - 8:00 PM'],
-      thursday: ['11:00 AM - 3:00 PM'],
-      friday: ['11:00 AM - 3:00 PM', '5:00 PM - 8:00 PM'],
-      saturday: ['10:00 AM - 6:00 PM'],
-      sunday: ['10:00 AM - 6:00 PM']
+      monday: ['07:00 AM - 1:00 PM', '4:00 PM - 8:00 PM'],
+      tuesday: ['07:00 AM - 1:00 PM', '4:00 PM - 8:00 PM'],
+      wednesday: ['07:00 AM - 1:00 PM'],
+      thursday: ['07:00 AM - 1:00 PM', '4:00 PM - 8:00 PM'],
+      friday: ['07:00 AM - 1:00 PM', '4:00 PM - 8:00 PM'],
+      saturday: ['06:00 AM - 8:00 PM'],
+      sunday: ['06:00 AM - 8:00 PM']
     },
     onlineAvailable: true
   },
@@ -183,31 +238,29 @@ export const pandits = [
     id: 3,
     name: 'Pt. Ramesh Pandey',
     experience: 20,
-    rating: 4.7,
+    rating: 4.8,
     reviews: 189,
     languages: ['Hindi', 'Sanskrit', 'Marathi'],
-    location: { city: 'Bhopal', state: 'Madhya Pradesh', pincode: '462023' },
-    profileImage: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=80',
-    coverImage: ritualImages.mandirArchitecture,
-    specialization: ['All Types of Puja'],
-    certifications: ['Senior Ritual Guide', 'Karmakanda Expert'],
-    education: 'Karmakanda Shastri, Sampurnanand Sanskrit University, Varanasi',
-    templeAffiliation: 'Mahakaleshwar Temple Group',
-    tagline: 'Senior pandit with expertise in all types of Hindu ceremonies and rituals.',
+    location: { city: 'Ujjain', state: 'Madhya Pradesh', pincode: '456001' },
+    profileImage: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=400&q=80',
+    coverImage: ritualImages.templeMandir,
+    specialization: ['All Types of Puja', 'Mahamrityunjaya', 'Grih Pravesh'],
+    certifications: ['Senior Ritual Guide', 'Karmakanda Ratna'],
+    education: 'Karmakanda Shastri, Ujjain Sanskrit Parishad',
+    templeAffiliation: 'Mahakaleshwar Jyotirlinga, Ujjain',
+    tagline: 'Senior pandit with 20+ years of mastery in Vedic yajnas and sanskars.',
     verified: true,
     authorized: true,
-    about: 'A veteran with 20 years of service, Pt. Ramesh Pandey is the go-to pandit for complex multi-day rituals. Trained in Varanasi, he handles everything from simple pujas to elaborate wedding ceremonies.',
+    about: 'A senior purohit with 20 years of devoted service, Pt. Ramesh Pandey oversees complex multi-hour and multi-day havans with rigorous precision. Trained in classical Karmakanda.',
     totalPujas: 1200,
     responseTime: 'Within 2 hours',
     memberSince: 2005,
-    achievements: ['1200+ pujas completed', 'Senior priest at Mahakal group events'],
-    gallery: [ritualImages.mandirArchitecture, ritualImages.pujaRitual, ritualImages.weddingRitual],
+    achievements: ['1200+ ceremonies completed', 'Senior priest at Mahakal group events'],
+    gallery: [ritualImages.templeMandir, ritualImages.hawanKundAgni, ritualImages.weddingMandap],
     services: [
       { pujaId: 1, price: 6100, samagriIncluded: true },
       { pujaId: 2, price: 25000, samagriIncluded: true },
       { pujaId: 3, price: 3500, samagriIncluded: true },
-      { pujaId: 4, price: 2800, samagriIncluded: false },
-      { pujaId: 5, price: 3100, samagriIncluded: false },
       { pujaId: 7, price: 5100, samagriIncluded: true }
     ],
     availability: {
@@ -219,36 +272,36 @@ export const pandits = [
       saturday: ['8:00 AM - 12:00 PM'],
       sunday: ['8:00 AM - 12:00 PM']
     },
-    onlineAvailable: false
+    onlineAvailable: true
   },
   {
     id: 4,
     name: 'Pt. Vivek Tiwari',
     experience: 8,
-    rating: 4.6,
+    rating: 4.7,
     reviews: 97,
     languages: ['Hindi', 'Sanskrit', 'English'],
-    location: { city: 'Bhopal', state: 'Madhya Pradesh', pincode: '462010' },
-    profileImage: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=400&q=80',
+    location: { city: 'Delhi NCR', state: 'Delhi', pincode: '110001' },
+    profileImage: 'https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&w=400&q=80',
     coverImage: ritualImages.diwaliDiyas,
-    specialization: ['Online Puja', 'Festival Celebrations'],
-    certifications: ['Digital Puja Expert'],
-    education: 'BA Sanskrit, Delhi University',
-    templeAffiliation: 'ISKCON Bhopal',
-    tagline: 'Young and tech-savvy pandit offering both in-person and online puja services.',
+    specialization: ['Online E-Puja', 'Satyanarayan', 'Corporate Vastu Hawan'],
+    certifications: ['Digital Purohit Certified', 'Shastri Degree'],
+    education: 'BA Sanskrit & Vedic Studies, Delhi University',
+    templeAffiliation: 'Birla Mandir, New Delhi',
+    tagline: 'Tech-friendly Shastri specialized in interactive E-pujas and modern urban rituals.',
     verified: true,
     authorized: true,
-    about: 'Pt. Vivek Tiwari combines traditional knowledge with modern technology. Perfect for NRIs and families spread across cities who want to participate in pujas via video call.',
+    about: 'Pt. Vivek Tiwari blends classical Vedic expertise with crystal-clear interactive video streaming. He explains every Sanskrit shloka in simple Hindi and English, perfect for modern families and young couples.',
     totalPujas: 320,
     responseTime: 'Within 15 mins',
     memberSince: 2017,
-    achievements: ['Pioneer of online puja in MP', '100+ virtual ceremonies'],
-    gallery: [ritualImages.diwaliDiyas, ritualImages.pujaRitual, ritualImages.ganeshFestival],
+    achievements: ['Over 200 virtual ceremonies', 'Bilingual Sanskrit-English chanting'],
+    gallery: [ritualImages.diwaliDiyas, ritualImages.hawanKundAgni, ritualImages.ganeshFestival],
     services: [
       { pujaId: 3, price: 2500, samagriIncluded: false },
-      { pujaId: 4, price: 1800, samagriIncluded: false },
-      { pujaId: 5, price: 2100, samagriIncluded: false },
-      { pujaId: 8, price: 2300, samagriIncluded: false }
+      { pujaId: 4, price: 3000, samagriIncluded: false },
+      { pujaId: 5, price: 2500, samagriIncluded: false },
+      { pujaId: 8, price: 2500, samagriIncluded: false }
     ],
     availability: {
       monday: ['10:00 AM - 8:00 PM'],
@@ -260,155 +313,90 @@ export const pandits = [
       sunday: ['9:00 AM - 9:00 PM']
     },
     onlineAvailable: true
-  },
-  {
-    id: 5,
-    name: 'Pt. Suresh Joshi',
-    experience: 18,
-    rating: 4.9,
-    reviews: 234,
-    languages: ['Hindi', 'Sanskrit', 'Gujarati'],
-    location: { city: 'Bhopal', state: 'Madhya Pradesh', pincode: '462042' },
-    profileImage: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=400&q=80',
-    coverImage: ritualImages.weddingRitual,
-    specialization: ['Vivah', 'Grih Pravesh', 'Rudrabhishek'],
-    certifications: ['Wedding Ritual Expert', 'Shastri & Acharya'],
-    education: 'Acharya in Vedas, Gurukul Kangri Vishwavidyalaya',
-    templeAffiliation: 'Laxminarayan Temple, Bhopal',
-    tagline: 'Highly experienced pandit known for conducting elaborate wedding ceremonies.',
-    verified: true,
-    authorized: true,
-    about: 'Pt. Suresh Joshi is renowned across central India for grand Vivah ceremonies. His meticulous attention to every ritual step has earned him a loyal following of 234+ reviewed bookings.',
-    totalPujas: 950,
-    responseTime: 'Within 1 hour',
-    memberSince: 2008,
-    achievements: ['300+ wedding ceremonies', '4.9★ average rating'],
-    gallery: [ritualImages.weddingRitual, ritualImages.kashiTemple, ritualImages.pujaRitual],
-    services: [
-      { pujaId: 1, price: 7100, samagriIncluded: true },
-      { pujaId: 2, price: 31000, samagriIncluded: true },
-      { pujaId: 6, price: 4100, samagriIncluded: true },
-      { pujaId: 7, price: 5500, samagriIncluded: true }
-    ],
-    availability: {
-      monday: ['11:00 AM - 5:00 PM'],
-      tuesday: ['11:00 AM - 5:00 PM'],
-      wednesday: ['11:00 AM - 5:00 PM'],
-      thursday: ['11:00 AM - 5:00 PM'],
-      friday: ['11:00 AM - 5:00 PM'],
-      saturday: ['10:00 AM - 6:00 PM'],
-      sunday: ['10:00 AM - 6:00 PM']
-    },
-    onlineAvailable: false
-  },
-  {
-    id: 6,
-    name: 'Pt. Ganesh Tripathi',
-    experience: 22,
-    rating: 4.9,
-    reviews: 312,
-    languages: ['Hindi', 'Sanskrit', 'English', 'Bhojpuri'],
-    location: { city: 'Varanasi', state: 'Uttar Pradesh', pincode: '221001' },
-    profileImage: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=400&q=80',
-    coverImage: ritualImages.varanasiGangaAarti,
-    specialization: ['Rudrabhishek', 'Ganga Aarti Puja', 'Pind Daan', 'Shraddh'],
-    certifications: ['Kashi Vishwanath Temple Certified', 'Tirth Purohit License'],
-    education: 'Shastri & Acharya, Sampurnanand Sanskrit University, Varanasi',
-    templeAffiliation: 'Kashi Vishwanath Temple, Varanasi',
-    tagline: 'Born in Kashi — expert in sacred Varanasi rituals and Ganga Aarti ceremonies.',
-    verified: true,
-    authorized: true,
-    about: 'Pt. Ganesh Tripathi is a seventh-generation Tirth Purohit from Varanasi. With 22 years serving at the ghats of Kashi, he specializes in Rudrabhishek, Pind Daan, and the sacred Ganga Aarti puja performed at Dashashwamedh Ghat.',
-    totalPujas: 1500,
-    responseTime: 'Within 30 mins',
-    memberSince: 2003,
-    achievements: ['Kashi Vishwanath certified priest', '1500+ rituals at Varanasi ghats'],
-    gallery: [ritualImages.varanasiGangaAarti, ritualImages.kashiTemple, ritualImages.templeFestival],
-    services: [
-      { pujaId: 3, price: 5100, samagriIncluded: true },
-      { pujaId: 7, price: 7100, samagriIncluded: true },
-      { pujaId: 1, price: 8100, samagriIncluded: true },
-      { pujaId: 5, price: 3500, samagriIncluded: false }
-    ],
-    availability: {
-      monday: ['5:00 AM - 12:00 PM', '4:00 PM - 9:00 PM'],
-      tuesday: ['5:00 AM - 12:00 PM', '4:00 PM - 9:00 PM'],
-      wednesday: ['5:00 AM - 12:00 PM'],
-      thursday: ['5:00 AM - 12:00 PM', '4:00 PM - 9:00 PM'],
-      friday: ['5:00 AM - 12:00 PM', '4:00 PM - 9:00 PM'],
-      saturday: ['5:00 AM - 10:00 PM'],
-      sunday: ['5:00 AM - 10:00 PM']
-    },
-    onlineAvailable: true
-  },
-  {
-    id: 7,
-    name: 'Pt. Ramkishore Dubey',
-    experience: 16,
-    rating: 4.8,
-    reviews: 178,
-    languages: ['Hindi', 'Sanskrit'],
-    location: { city: 'Varanasi', state: 'Uttar Pradesh', pincode: '221010' },
-    profileImage: 'https://images.unsplash.com/photo-1566492031773-4f4e44671857?auto=format&fit=crop&w=400&q=80',
-    coverImage: ritualImages.templeFestival,
-    specialization: ['Vivah', 'Satyanarayan Puja', 'Navratri Puja', 'Diwali Puja'],
-    certifications: ['Mandir Festival Specialist', 'Vedic Scholar'],
-    education: 'Shastri in Puranas, Banaras Hindu University',
-    templeAffiliation: 'Sankat Mochan Hanuman Temple, Varanasi',
-    tagline: 'Festival and wedding specialist from the spiritual heart of India — Kashi.',
-    verified: true,
-    authorized: true,
-    about: 'Pt. Ramkishore Dubey has been conducting mandir festival pujas and weddings in Varanasi for 16 years. His Navratri and Diwali celebrations are known for their authentic traditional setup and vibrant energy.',
-    totalPujas: 720,
-    responseTime: 'Within 1 hour',
-    memberSince: 2010,
-    achievements: ['Lead priest for Sankat Mochan Navratri', '200+ Varanasi weddings'],
-    gallery: [ritualImages.templeFestival, ritualImages.navratriGarba, ritualImages.diwaliDiyas],
-    services: [
-      { pujaId: 2, price: 28000, samagriIncluded: true },
-      { pujaId: 3, price: 4100, samagriIncluded: false },
-      { pujaId: 4, price: 3100, samagriIncluded: false },
-      { pujaId: 5, price: 3200, samagriIncluded: true },
-      { pujaId: 8, price: 3500, samagriIncluded: false }
-    ],
-    availability: {
-      monday: ['8:00 AM - 6:00 PM'],
-      tuesday: ['8:00 AM - 6:00 PM'],
-      wednesday: ['8:00 AM - 6:00 PM'],
-      thursday: ['8:00 AM - 6:00 PM'],
-      friday: ['8:00 AM - 6:00 PM'],
-      saturday: ['7:00 AM - 8:00 PM'],
-      sunday: ['7:00 AM - 8:00 PM']
-    },
-    onlineAvailable: false
   }
 ];
 
-// Samagri (Puja Materials) Lists
+// Mock Samagri Lists
 export const samagriLists = {
-  1: ['Havan Samagri', 'Ghee (500g)', 'Coconut (2)', 'Flowers (Marigold, Rose)', 'Incense Sticks', 'Camphor', 'Betel Leaves & Nuts', 'Turmeric Powder', 'Kumkum (Vermilion)', 'Rice', 'Fruits', 'Sweets', 'Diya & Oil', 'Kalash (Copper Pot)', 'Mango Leaves', 'Red Cloth'],
-  2: ['Havan Samagri (1kg)', 'Ghee (1kg)', 'Coconut (5)', 'Flowers (Various)', 'Garlands (2)', 'Sacred Thread (Mangalsutra Items)', 'Turmeric Paste', 'Kumkum', 'Betel Leaves (50)', 'Betel Nuts (100g)', 'Rice (5kg)', 'Fruits (Assorted)', 'Sweets (2kg)', 'Incense Sticks (2 packs)', 'Camphor (100g)', 'Diyas (21)', 'Oil for Diyas', 'Kalash (2)', 'Mango Leaves', 'Red & Yellow Cloth', 'Sacred Fire Wood'],
-  3: ['Satyanarayan Photo/Idol', 'Puja Book', 'Havan Samagri', 'Ghee (250g)', 'Coconut (1)', 'Flowers', 'Incense Sticks', 'Camphor', 'Betel Leaves & Nuts', 'Turmeric', 'Kumkum', 'Rice', 'Banana (5)', 'Other Fruits', 'Prasad Materials (Panchamrit)', 'Diya & Oil', 'Kalash', 'Mango Leaves'],
-  4: ['Durga Ma Photo/Idol', 'Flowers (Fresh Daily)', 'Incense Sticks', 'Camphor', 'Diya & Oil', 'Fruits', 'Sweets', 'Kumkum', 'Turmeric', 'Rice', 'Coconut', 'Betel Leaves', 'Havan Samagri (if doing Havan)'],
-  5: ['Lakshmi-Ganesh Idols', 'Diyas (21+)', 'Oil/Ghee for Diyas', 'Flowers (Marigold)', 'Incense Sticks', 'Camphor', 'Coconut (1)', 'Fruits', 'Sweets', 'Dry Fruits', 'Kumkum', 'Turmeric', 'Rice', 'Betel Leaves & Nuts', 'New Coins', 'Red Cloth', 'Kalash'],
-  6: ['Havan Samagri', 'Ghee (250g)', 'Coconut (1)', 'Flowers', 'Incense Sticks', 'Camphor', 'Kumkum', 'Turmeric', 'Rice', 'Fruits', 'Sweets', 'Betel Leaves & Nuts', 'Diya & Oil', 'New Clothes for Child', 'Honey', 'Sugar'],
-  7: ['Shiva Linga', 'Bilva Leaves (Bael Patra)', 'Milk (1L)', 'Curd (500g)', 'Honey (250g)', 'Ghee (250g)', 'Sugar (250g)', 'Gangajal (Holy Water)', 'Panchamrit', 'Flowers (White)', 'Dhatura Flowers', 'Incense Sticks', 'Camphor', 'Rice', 'Fruits', 'Coconut (1)', 'Rudraksha Mala', 'Diya & Oil'],
-  8: ['Ganesh Idol', 'Modak (21)', 'Flowers (Red)', 'Durva Grass (Doob)', 'Incense Sticks', 'Camphor', 'Coconut (1)', 'Fruits', 'Sweets', 'Kumkum', 'Turmeric', 'Rice', 'Betel Leaves & Nuts', 'Diya & Oil', 'Red Thread', 'Havan Samagri (if doing Havan)']
+  1: [
+    { name: 'Roli (Kumkum)', quantity: '50g', checked: true },
+    { name: 'Chawal (Akshat)', quantity: '250g', checked: true },
+    { name: 'Supari (Betel nuts)', quantity: '11 pcs', checked: true },
+    { name: 'Paan leaves', quantity: '21 pcs', checked: false },
+    { name: 'Coconut with water (Nariyal)', quantity: '2 pcs', checked: true },
+    { name: 'Kalash (Copper/Brass pot)', quantity: '1 pc', checked: true },
+    { name: 'Mango leaves', quantity: '11 pcs', checked: false },
+    { name: 'Desi Ghee', quantity: '500g', checked: true },
+    { name: 'Hawan Samagri Packet', quantity: '500g', checked: true },
+    { name: 'Samidha (Mango wood)', quantity: '1 kg', checked: true },
+    { name: 'Janeu (Sacred thread)', quantity: '5 pcs', checked: true },
+    { name: 'Camphor (Kapur)', quantity: '50g', checked: true },
+    { name: 'Red & Yellow Cloth', quantity: '1 meter each', checked: true },
+    { name: 'Mouli (Kalawa thread)', quantity: '2 rolls', checked: true },
+    { name: 'Dhoop & Agarbatti', quantity: '1 pack each', checked: true },
+    { name: 'Cardamom & Cloves', quantity: '25g each', checked: true }
+  ],
+  2: [
+    { name: 'Roli, Chandan, Haldi', quantity: '100g each', checked: true },
+    { name: 'Akshat (Unbroken Rice)', quantity: '1 kg', checked: true },
+    { name: 'Varmala (Fresh flower garlands)', quantity: '2 pcs', checked: false },
+    { name: 'Pure Desi Ghee', quantity: '1 kg', checked: true },
+    { name: 'Hawan Kund & Mango Wood', quantity: '3 kg', checked: true },
+    { name: 'Kanyadaan Cloth & Nariyal', quantity: '1 set', checked: true },
+    { name: 'Sindoor (Auspicious vermilion)', quantity: '1 box', checked: true },
+    { name: 'Mangalsutra & Ring Thali', quantity: 'As provided', checked: true },
+    { name: 'Puffed Rice (Laja/Kheel)', quantity: '500g', checked: true },
+    { name: 'Dry Fruits & Sweets for Prasad', quantity: '1 kg', checked: false }
+  ],
+  3: [
+    { name: 'Satyanarayan Katha Book', quantity: '1 pc', checked: true },
+    { name: 'Banana Tree leaves / plantlets', quantity: '4 pcs', checked: false },
+    { name: 'Wheat flour (Panjiri)', quantity: '500g', checked: true },
+    { name: 'Panchamrit (Milk, Curd, Ghee, Honey, Sugar)', quantity: '1 bowl', checked: true },
+    { name: 'Tulsi Dal (Basil leaves)', quantity: '21 pcs', checked: true },
+    { name: 'Yellow cloth & Kalash', quantity: '1 set', checked: true },
+    { name: 'Seasonal Fruits (5 types)', quantity: '1 basket', checked: false },
+    { name: 'Desi Ghee & Cotton Wicks', quantity: '250g', checked: true }
+  ],
+  7: [
+    { name: 'Pure Cow Milk', quantity: '1 Liter', checked: true },
+    { name: 'Ganga Jal (Holy Ganges water)', quantity: '250ml', checked: true },
+    { name: 'Curd, Honey, Sugarcane Juice', quantity: '100ml each', checked: true },
+    { name: 'Bilva Patra (Bel leaves)', quantity: '108 pcs', checked: true },
+    { name: 'Bhasma (Vibhuti)', quantity: '50g', checked: true },
+    { name: 'Dhatura fruit & White flowers', quantity: '5 pcs', checked: true },
+    { name: 'Chandan & Janeu', quantity: '1 set', checked: true },
+    { name: 'Panchamrit preparation', quantity: '1 bowl', checked: true }
+  ]
 };
 
-// Mock User Reviews
+// Mock Reviews
 export const reviews = [
-  { id: 1, panditId: 1, userName: 'Priya Sharma', rating: 5, comment: 'Excellent service! Pt. Rajesh conducted our Grih Pravesh beautifully. Very knowledgeable and punctual.', date: '2024-01-15', verified: true },
-  { id: 2, panditId: 1, userName: 'Amit Kumar', rating: 4, comment: 'Good experience overall. The puja was conducted well.', date: '2024-01-10', verified: true },
-  { id: 3, panditId: 2, userName: 'Rahul Verma', rating: 5, comment: 'Amazing! Pt. Aditya made our child\'s Mundan ceremony very special. Highly recommended!', date: '2024-01-20', verified: true },
-  { id: 4, panditId: 2, userName: 'Sneha Gupta', rating: 5, comment: 'Very professional and knowledgeable. The Navratri puja was conducted perfectly.', date: '2024-01-08', verified: true },
-  { id: 5, panditId: 6, userName: 'Vikram Singh', rating: 5, comment: 'The Rudrabhishek at Kashi Vishwanath was a life-changing experience. Pt. Ganesh guided us through every step at the ghat.', date: '2024-02-01', verified: true },
-  { id: 6, panditId: 6, userName: 'Anjali Mehta', rating: 5, comment: 'Ganga Aarti puja arranged perfectly. Felt truly blessed in Varanasi.', date: '2024-01-28', verified: true },
-  { id: 7, panditId: 7, userName: 'Deepak Yadav', rating: 5, comment: 'Our Varanasi wedding was magical thanks to Pt. Ramkishore. Every ritual was authentic and beautifully explained.', date: '2024-01-22', verified: true },
-  { id: 8, panditId: 5, userName: 'Neha Patel', rating: 5, comment: 'Best wedding pandit we could find. Elaborate Vivah ceremony with full Vedic traditions.', date: '2024-02-05', verified: true }
-];
-
-export const mockBookings = [
-  { id: 'BK001', panditId: 1, pujaId: 1, date: '2024-02-15', time: '10:00 AM', status: 'confirmed', paymentStatus: 'paid', amount: 5100, location: 'Home', notes: 'Please arrive 15 minutes early' },
-  { id: 'BK002', panditId: 2, pujaId: 4, date: '2024-02-20', time: '11:00 AM', status: 'pending', paymentStatus: 'pending', amount: 2100, location: 'Home', notes: '' }
+  {
+    id: 1,
+    panditId: 1,
+    bhaktName: 'Suresh Verma',
+    rating: 5,
+    date: '2026-08-15',
+    comment: 'Pt. Rajesh Sharma conducted our Grih Pravesh puja with utmost devotion and precision. Every ritual was explained clearly. Very satisfied!',
+    pujaName: 'Grih Pravesh'
+  },
+  {
+    id: 2,
+    panditId: 1,
+    bhaktName: 'Meera Tiwari',
+    rating: 5,
+    date: '2026-08-02',
+    comment: 'The Satyanarayan katha was recited so beautifully. The family felt completely immersed in the divine ambiance.',
+    pujaName: 'Satyanarayan Puja'
+  },
+  {
+    id: 3,
+    panditId: 2,
+    bhaktName: 'Anand Kulkarni',
+    rating: 5,
+    date: '2026-07-28',
+    comment: 'Conducted a live Rudrabhishek from Varanasi ghats while we watched from London. The chanting clarity was pristine. Har Har Mahadev!',
+    pujaName: 'Rudrabhishek'
+  }
 ];

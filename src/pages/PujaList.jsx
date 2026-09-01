@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { pujaTypes } from '../data/mockData';
 import PujaCard from '../components/puja/PujaCard';
+import BackButton from '../components/common/BackButton';
 
 const PujaList = () => {
   const navigate = useNavigate();
@@ -20,6 +21,8 @@ const PujaList = () => {
   return (
     <div className="min-h-screen py-8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <BackButton label="Back to Home" to="/" />
+
         {/* Header */}
         <div className="text-center mb-12">
           <div className="text-6xl mb-4">🕉️</div>

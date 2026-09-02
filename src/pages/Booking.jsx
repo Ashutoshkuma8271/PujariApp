@@ -21,7 +21,6 @@ import {
 import { createBookingSuccess } from '../features/bookings/bookingSlice';
 import { samagriLists } from '../data/mockData';
 import { createBooking } from '../services/bookingService';
-import BackButton from '../components/common/BackButton';
 
 const TIME_SLOTS = [
   '07:00 AM', '08:00 AM', '09:00 AM', '10:00 AM', 
@@ -170,9 +169,6 @@ const Booking = () => {
   return (
     <div className="min-h-screen py-10 px-4 sm:px-6 lg:px-8">
       <div className="max-w-5xl mx-auto space-y-6">
-        
-        {/* Real-World Back Navigation */}
-        <BackButton label="Back to Pandit Profile" fallbackTo="/search" />
 
         {/* Step Progression Bar */}
         <div className="card p-4 border-orange-200 dark:border-gray-800">

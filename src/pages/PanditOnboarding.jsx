@@ -6,7 +6,6 @@ import { Award, BookOpen, Sparkles, CheckCircle2, ShieldCheck, Languages, UserCh
 import { updateProfile } from '../features/auth/authSlice';
 import { submitPanditProfile } from '../services/authService';
 import { pujaTypes } from '../data/mockData';
-import BackButton from '../components/common/BackButton';
 
 const AVAILABLE_LANGUAGES = ['Sanskrit', 'Hindi', 'Bengali', 'Tamil', 'Telugu', 'Kannada', 'Marathi', 'Gujarati', 'Odia', 'English'];
 
@@ -97,8 +96,6 @@ const PanditOnboarding = () => {
   return (
     <div className="min-h-screen py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-3xl mx-auto space-y-6">
-        {/* Real-World Back Navigation */}
-        <BackButton label="Back to Home" to="/" />
 
         <div className="text-center space-y-3">
           <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-tr from-devotional-saffron/20 to-devotional-gold/30 border border-devotional-saffron/30 text-3xl shadow-glow">

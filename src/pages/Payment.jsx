@@ -18,7 +18,6 @@ import {
 } from 'lucide-react';
 import { updatePaymentStatus, updateBookingStatus } from '../features/bookings/bookingSlice';
 import { payForBooking } from '../services/paymentService';
-import BackButton from '../components/common/BackButton';
 
 const Payment = () => {
   const location = useLocation();
@@ -93,9 +92,6 @@ const Payment = () => {
   return (
     <div className="min-h-screen py-10 px-4 sm:px-6 lg:px-8">
       <div className="max-w-5xl mx-auto space-y-6">
-        
-        {/* Real-World Back Navigation */}
-        <BackButton label="Back to Booking Details" />
 
         {/* Step Indicator */}
         <div className="card p-4 border-orange-200 dark:border-gray-800">

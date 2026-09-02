@@ -3,7 +3,7 @@ import { createSlice } from '@reduxjs/toolkit';
 const initialState = {
   user: JSON.parse(localStorage.getItem('user')) || null,
   isAuthenticated: !!localStorage.getItem('user'),
-  userType: localStorage.getItem('userType') || null,
+  userType: localStorage.getItem('userType') || null, // 'bhakt' | 'pandit' | 'admin'
   authorizationStatus: localStorage.getItem('authorizationStatus') || 'none',
   loading: false,
   error: null,
@@ -21,12 +21,12 @@ const authSlice = createSlice({
       state.loading = false;
       state.isAuthenticated = true;
       state.user = action.payload.user;
-      state.userType = action.payload.userType;
+      state.userType = action.payload.userType || action.payload.user?.userType || 'bhakt';
       state.authorizationStatus = action.payload.authorizationStatus || action.payload.user?.authorizationStatus || 'none';
       state.error = null;
       
       localStorage.setItem('user', JSON.stringify(action.payload.user));
-      localStorage.setItem('userType', action.payload.userType);
+      localStorage.setItem('userType', state.userType);
       localStorage.setItem('authorizationStatus', state.authorizationStatus);
     },
     loginFailure: (state, action) => {
@@ -46,6 +46,10 @@ const authSlice = createSlice({
     },
     updateProfile: (state, action) => {
       state.user = { ...state.user, ...action.payload };
+      if (action.payload.userType) {
+        state.userType = action.payload.userType;
+        localStorage.setItem('userType', action.payload.userType);
+      }
       if (action.payload.authorizationStatus) {
         state.authorizationStatus = action.payload.authorizationStatus;
         localStorage.setItem('authorizationStatus', action.payload.authorizationStatus);

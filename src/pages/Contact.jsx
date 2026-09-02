@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import toast from 'react-hot-toast';
 import { Mail, Phone, MapPin, Send, MessageSquare, Clock, CheckCircle2 } from 'lucide-react';
-import BackButton from '../components/common/BackButton';
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -27,8 +26,6 @@ const Contact = () => {
   return (
     <div className="min-h-screen py-10 px-4 sm:px-6 lg:px-8">
       <div className="max-w-5xl mx-auto space-y-10">
-        {/* Real-World Back Navigation */}
-        <BackButton label="Back to Home" to="/" />
 
         {/* Header */}
         <div className="text-center space-y-3">

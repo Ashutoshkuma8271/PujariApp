@@ -18,7 +18,6 @@ import {
 } from 'lucide-react';
 import { setAuthorizationStatus } from '../features/auth/authSlice';
 import { updatePanditAuthorizationStatus } from '../services/authService';
-import BackButton from '../components/common/BackButton';
 
 const INITIAL_APPLICANTS = [
   {
@@ -129,8 +128,6 @@ const AdminPanditApproval = () => {
   return (
     <div className="min-h-screen py-10 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto space-y-6">
-        {/* Real-World Back Navigation */}
-        <BackButton label="Back to Dashboard" fallbackTo="/pandit/dashboard" />
 
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-orange-200/60 dark:border-gray-800 pb-6">

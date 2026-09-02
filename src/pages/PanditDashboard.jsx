@@ -22,7 +22,6 @@ import {
   X
 } from 'lucide-react';
 import { setAuthorizationStatus } from '../features/auth/authSlice';
-import BackButton from '../components/common/BackButton';
 
 const INITIAL_PANDIT_SERVICES = [
   { id: 'srv-1', name: 'Satyanarayan Katha', duration: '2.5 hrs', price: 3100, active: true },
@@ -134,9 +133,6 @@ const PanditDashboard = () => {
   return (
     <div className="min-h-screen py-8 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto space-y-6">
-        {/* Real-World Back Navigation */}
-        <BackButton label="Back to Home" to="/" />
-        
         {/* Authorization Status Banner */}
         {authorizationStatus === 'pending' && (
           <div className="card border-2 border-amber-300 dark:border-amber-700 bg-amber-50/80 dark:bg-amber-900/30 p-6 rounded-2xl">

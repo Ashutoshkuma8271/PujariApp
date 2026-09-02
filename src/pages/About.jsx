@@ -1,16 +1,12 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ShieldCheck, HeartHandshake, Sparkles, BookOpen, Users, Award, ChevronRight } from 'lucide-react';
-import BackButton from '../components/common/BackButton';
 import { ritualImages } from '../data/mockData';
 
 const About = () => {
   return (
     <div className="min-h-screen py-10 px-4 sm:px-6 lg:px-8 bg-devotional-cream/30 dark:bg-gray-950">
       <div className="max-w-5xl mx-auto space-y-12">
-        
-        {/* Real-World Back Navigation */}
-        <BackButton label="Back to Home" to="/" />
 
         {/* Hero Header */}
         <div className="text-center space-y-4">

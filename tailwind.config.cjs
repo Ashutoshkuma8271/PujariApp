@@ -19,9 +19,11 @@ module.exports = {
         }
       },
       fontFamily: {
-        display: ['Playfair Display', 'serif'],
-        body: ['Crimson Pro', 'serif'],
-        sans: ['Inter', 'system-ui', 'sans-serif'],
+        display: ['Playfair Display', 'Cinzel', 'Georgia', 'serif'],
+        cinzel: ['Cinzel', 'serif'],
+        heading: ['Outfit', 'Playfair Display', 'sans-serif'],
+        body: ['Plus Jakarta Sans', 'Crimson Pro', 'Inter', 'sans-serif'],
+        sans: ['Plus Jakarta Sans', 'Outfit', 'Inter', 'system-ui', 'sans-serif'],
       },
       boxShadow: {
         'warm': '0 10px 40px -10px rgba(255, 153, 51, 0.35)',

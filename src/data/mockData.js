@@ -370,6 +370,25 @@ export const samagriLists = {
   ]
 };
 
+// Auspicious Indian Cities and Tirthas
+export const CITIES = [
+  'All Sacred Cities',
+  'Varanasi',
+  'Haridwar',
+  'Rishikesh',
+  'Ujjain',
+  'Ayodhya',
+  'Mathura-Vrindavan',
+  'Delhi NCR',
+  'Mumbai',
+  'Bengaluru',
+  'Pune',
+  'Kolkata',
+  'Ahmedabad'
+];
+
+export const mockPandits = pandits;
+
 // Mock Reviews
 export const reviews = [
   {

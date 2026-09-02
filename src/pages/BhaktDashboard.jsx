@@ -18,7 +18,6 @@ import {
   Package
 } from 'lucide-react';
 import { pujaTypes, pandits } from '../data/mockData';
-import BackButton from '../components/common/BackButton';
 
 const BhaktDashboard = () => {
   const navigate = useNavigate();
@@ -44,8 +43,6 @@ const BhaktDashboard = () => {
   return (
     <div className="min-h-screen py-8 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto space-y-6">
-        {/* Real-World Back Navigation */}
-        <BackButton label="Back to Home" to="/" />
 
         {/* Welcome Header */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
